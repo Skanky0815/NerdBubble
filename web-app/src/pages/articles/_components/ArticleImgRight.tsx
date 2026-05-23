@@ -23,7 +23,9 @@ export default function ArticleImgRight({ article }: Props) {
                 <Box sx={{ display: "flex" }}>
                     <CardContent>
                         <Typography variant="h5">{article?.title}</Typography>
-                        <Typography variant="subtitle1">{article?.date}</Typography>
+                        <Typography variant="subtitle1">
+                            {article?.date}
+                        </Typography>
                     </CardContent>
 
                     {imageLoaded && (

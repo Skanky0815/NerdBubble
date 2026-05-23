@@ -1,25 +1,22 @@
 services:
-    app:
+    web-app:
       build:
-        context: ./../app
-      depends_on:
-        backend:
-          condition: service_started
+        context: ./../web-app
       environment:
-        REACT_APP_API_URL: http://localhost:80
+        NEXT_PUBLIC_BACKEND_API_URL: http://localhost:80/api
       volumes:
-        - ../door-screen:/app
+        - ./../web-app:/app
         - /app/node_modules
       ports:
         - "3000:3000"
 
     backend:
         build:
-            context: ./vendor/laravel/sail/runtimes/8.3
+            context: ./vendor/laravel/sail/runtimes/8.4
             dockerfile: Dockerfile
             args:
                 WWWGROUP: '${WWWGROUP}'
-        image: sail-8.3/app
+        image: sail-8.4/app
         extra_hosts:
             - 'host.docker.internal:host-gateway'
         ports:

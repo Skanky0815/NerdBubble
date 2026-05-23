@@ -60,7 +60,7 @@ const Login = () => {
                         <Stack
                             direction="column"
                             spacing={4}
-                            justifyContent="center"
+                            sx={{ justifyContent: "center" }}
                         >
                             <TextField
                                 label="E-Mail-Adresse"
