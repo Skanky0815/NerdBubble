@@ -15,7 +15,7 @@ export default function withAuth(WrappedComponent: React.FC) {
             if (!isLoading && !user) {
                 router.push("/");
             }
-        }, [isLoading, user]);
+        }, [isLoading, router, user]);
 
         if (isLoading) {
             return <Loading color={theme.palette.primary.main} />;

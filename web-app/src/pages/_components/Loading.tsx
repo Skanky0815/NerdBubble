@@ -19,10 +19,12 @@ export default function Loading({ color }: LoadingProps) {
     return (
         <Stack
             display="row"
-            alignItems="center"
-            justifyContent="center"
-            height="100vh"
-            spacing={2}
+            sx={{
+                alignItems: "center",
+                justifyContent: "center",
+                height: "100vh",
+                spacing: 2,
+            }}
         >
             <Box
                 component="svg"

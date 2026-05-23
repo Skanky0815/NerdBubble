@@ -27,8 +27,7 @@ const Articles = () => {
         <>
             <Stack
                 direction="row"
-                alignContent={"baseline"}
-                justifyContent={"space-between"}
+                sx={{ alignContent: "baseline", alignItems: "space-between" }}
             >
                 <Typography variant="h4" component="h1">
                     News
@@ -39,7 +38,10 @@ const Articles = () => {
                 </IconButton>
             </Stack>
 
-            <Stack direction={{ xs: 'column', sm: 'row' }} sx={{ mt: 2, flexWrap: 'wrap', gap: 2 }}>
+            <Stack
+                direction={{ xs: "column", sm: "row" }}
+                sx={{ mt: 2, flexWrap: "wrap", gap: 2 }}
+            >
                 {isLoading && (
                     <Card>
                         <Skeleton
@@ -61,7 +63,10 @@ const Articles = () => {
                 )}
 
                 {articles?.data.map((article: ArticleResource) => (
-                    <Box key={article.id} sx={{ width: { xs: "100%", sm: "49%" } }}>
+                    <Box
+                        key={article.id}
+                        sx={{ width: { xs: "100%", sm: "49%" } }}
+                    >
                         {article.provider === "xbox_dynasty" && (
                             <ArticleImgRight article={article} />
                         )}
